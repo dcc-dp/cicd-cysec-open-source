@@ -8,6 +8,19 @@ Pusat orkestrasi *Reusable GitHub Actions Workflows* terstandarisasi untuk organ
 Terima kasih kepada seluruh kontributor yang telah membantu mengembangkan ekosistem DevSecOps ini:
 
 <!-- readme: collaborators,contributors -start -->
+<table>
+	<tbody>
+		<tr>
+            <td align="center">
+                <a href="https://github.com/dayattt111">
+                    <img src="https://avatars.githubusercontent.com/u/144255390?v=4" width="60;" alt="dayattt111"/>
+                    <br />
+                    <sub><b>Muhammad Amin Hidayat</b></sub>
+                </a>
+            </td>
+		</tr>
+	<tbody>
+</table>
 <!-- readme: collaborators,contributors -end -->
 ---
 
