@@ -3,15 +3,16 @@
 Pusat orkestrasi *Reusable GitHub Actions Workflows* terstandarisasi untuk organisasi. Repositori ini menyediakan modul modular untuk pemantauan status CI/CD, audit keamanan otomatis (*vulnerability scanning*), dan pengiriman alert terstruktur ke Discord.
 
 ---
+
 ## Kontributor
 
 Terima kasih kepada seluruh kontributor yang telah membantu mengembangkan ekosistem DevSecOps ini:
 
 <!-- readme: collaborators,contributors -start -->
 <!-- readme: collaborators,contributors -end -->
----
-
 ## Kanal Monitoring Discord
+
+---
 
 Notifikasi dan log aktivitas GitHub dipisahkan ke dalam 4 kanal terstruktur di server Discord organisasi pada kategori **GITHUB DEV DCC**:
 

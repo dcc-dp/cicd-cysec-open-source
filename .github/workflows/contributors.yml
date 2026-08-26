@@ -23,6 +23,7 @@ jobs:
         uses: akhilmhdh/contributors-readme-action@v2.3.10
         with:
           readme_path: "README.md"
+          types: "contributors,collaborators"
           image_size: 60
           columns_per_row: 8
         env:
