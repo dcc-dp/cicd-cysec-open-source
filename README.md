@@ -1,3 +1,4 @@
+hikaruu@hikaruu-core:~/Documents/project-bissmillah/dcc-monit/.github/workflows$ cat ../../README.md 
 # 🛡️ DCC Core DevSecOps & Monitoring Pipelines
 
 Pusat orkestrasi *Reusable GitHub Actions Workflows* terstandarisasi untuk organisasi. Repositori ini menyediakan modul modular untuk pemantauan status CI/CD, audit keamanan otomatis (*vulnerability scanning*), dan pengiriman alert terstruktur ke Discord.
@@ -129,7 +130,7 @@ trigger-secret-scan:
 ```
 
 Buat Pull Request (PR):
-
 Push branch Anda dan buat PR ke branch main.
+Tunggu review dari maintainer sebelum di-merge
 
-Tunggu review dari maintainer sebelum di-merge.
+made with love by [![Dayat](https://shields.io)](https://github.com/dayattt111)
