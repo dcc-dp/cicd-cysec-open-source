@@ -13,6 +13,21 @@ jobs:
       - name: Checkout Caller Repo Code
         uses: actions/checkout@v4
 
+# Testing Start
+
+      # Setup Bun di VM GitHub untuk generate lockfile secara terisolasi
+      - name: Setup Bun Environment
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # Generate lockfile & dependensi di sandbox VM Cloud
+      - name: Generate Lockfile & Install
+        run: bun install
+
+# Testing End
+
+
       - name: Run Trivy Vulnerability Scan
         uses: aquasecurity/trivy-action@master
         with:
