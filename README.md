@@ -1,7 +1,31 @@
-hikaruu@hikaruu-core:~/Documents/project-bissmillah/dcc-monit/.github/workflows$ cat ../../README.md 
 # 🛡️ DCC Core DevSecOps & Monitoring Pipelines
 
 Pusat orkestrasi *Reusable GitHub Actions Workflows* terstandarisasi untuk organisasi. Repositori ini menyediakan modul modular untuk pemantauan status CI/CD, audit keamanan otomatis (*vulnerability scanning*), dan pengiriman alert terstruktur ke Discord.
+
+---
+## Kontributor
+
+Terima kasih kepada seluruh kontributor yang telah membantu mengembangkan ekosistem DevSecOps ini:
+
+<!-- readme: collaborators,contributors -start -->
+<!-- readme: collaborators,contributors -end -->
+---
+
+## Kanal Monitoring Discord
+
+Notifikasi dan log aktivitas GitHub dipisahkan ke dalam 4 kanal terstruktur di server Discord organisasi pada kategori **GITHUB DEV DCC**:
+
+| Nama Kanal | Fungsi dan Deskripsi |
+| :--- | :--- |
+| `#git-feed` | Menampilkan log event push commit, merge branch, dan pull request secara real-time dari GitHub Webhook. |
+| `#git-releases` | Menampilkan informasi publikasi versi rilis aplikasi, milestone, dan tag baru. |
+| `#git-ops-audit` | Menampilkan log audit sistem, aktivitas operasional runner, dan perubahan konfigurasi infrastruktur. |
+| `#git-ci-alerts` | Menampilkan embed status terpadu Reusable Workflow (hasil build/test aplikasi serta alert kegagalan audit keamanan Trivy). |
+
+---
+
+### Akses Kanal Khusus
+Kategori ini dikonfigurasi secara private untuk mencegah spam dan menjaga keamanan data internal. Anggota tim atau kontributor yang membutuhkan akses monitoring dapat menghubungi administrator organisasi untuk meminta penambahan role **GitHub Dev** pada akun Discord masing-masing.
 
 ---
 
@@ -17,7 +41,7 @@ cicd-cysec-open-source/
     └── workflows/
         ├── core-dcc.yml          # Entrypoint / Orchestrator utama
         ├── notify-discord.yml    # Modul pengirim status build/test ke Discord
-        └── scan-trivy.yml        # Modul pemindai celah keamanan (Trivy)
+        └── scan-trivy.yml        # Modul pemindai celah keamanan (Trivy)	
 ```
 Architecture :
 ```
@@ -74,16 +98,15 @@ jobs:
 ```
 
 
-Panduan Kontribusi (Menambahkan Modul Baru)
+## Panduan Kontribusi (Menambahkan Modul Baru)
 Kami menyambut kontribusi internal untuk memperkaya kemampuan audit dan otomasi pipeline ini.
 
 Langkah Menambahkan Engine / Fitur Baru:
 Fork atau Buat Branch Baru:
+`git checkout -b feat/tambah-modul-gitleaks`
+Buat File Modul Baru di `.github/workflows/`:
+Buat file modular baru (misal: `scan-gitleaks.yml`) dengan trigger on: workflow_call:
 
-Bash
-git checkout -b feat/tambah-modul-gitleaks
-Buat File Modul Baru di .github/workflows/:
-Buat file modular baru (misal: scan-gitleaks.yml) dengan trigger on: workflow_call:
 ```
 YAML
 name: Module - Gitleaks Secret Scanner
@@ -133,4 +156,4 @@ Buat Pull Request (PR):
 Push branch Anda dan buat PR ke branch main.
 Tunggu review dari maintainer sebelum di-merge
 
-made with love by [![Dayat](https://shields.io)](https://github.com/dayattt111)
+made by [Dayaa](https://github.com/dayattt111)
