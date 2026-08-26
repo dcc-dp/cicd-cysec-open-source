@@ -1,37 +1,23 @@
-# Testing Cycsec
+# 🛡️ DCC Core DevSecOps & Monitoring Pipelines
 
+Pusat orkestrasi *Reusable GitHub Actions Workflows* terstandarisasi untuk organisasi. Repositori ini menyediakan modul modular untuk pemantauan status CI/CD, audit keamanan otomatis (*vulnerability scanning*), dan pengiriman alert terstruktur ke Discord.
 
-To Setup workflows in Repo
+---
 
+## Arsitektur
+
+Repositori ini menggunakan pendekatan **Hub-and-Spoke**:
+* **Core Hub (`cicd-cysec-open-source`):** Menyimpan engine pemindai, template alert, dan orkestrator.
+* **Client Spokes (Repo Proyek):** Cukup memanggil satu pintu utama `core-dcc.yml` tanpa perlu mengonfigurasi ulang scanner atau integrasi Discord.
+
+```text
+cicd-cysec-open-source/
+└── .github/
+    └── workflows/
+        ├── core-dcc.yml          # Entrypoint / Orchestrator utama
+        ├── notify-discord.yml    # Modul pengirim status build/test ke Discord
+        └── scan-trivy.yml        # Modul pemindai celah keamanan (Trivy)
 ```
-name: Test & Build
-
-on: [push, pull_request]
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      # Masukkan step test/build sesuai stack repo ini
-      - name: Run Build / Test
-        run: |
-          echo "Running tests for this stack..."
-
-  # Panggil reusable workflow dari repo public pusat
-  notify-discord:
-    needs: build
-    if: always()
-    uses: NAMA_ORGANISASI_ANDA/ci-workflows/.github/workflows/notify-discord.yml@main
-    with:
-      job_status: ${{ needs.build.result }}
-      job_title: "Build & Test Status"
-    secrets:
-      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CI }}
-```
-
-
 Architecture :
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -50,3 +36,100 @@ Architecture :
 │  3. Notifikasi Status Terpadu ke Discord               │
 └────────────────────────────────────────────────────────┘
 ```
+
+## To add with Any Project Repo :
+
+```
+name: Project CI & Security Audit
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # 1. Jalankan testing aplikasi lokal (sesuai stack proyek)
+  test-suite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run App Tests
+        run: |
+          echo "Menjalankan unit test proyek..."
+
+  # 2. Panggil Core DCC Pipeline Engine
+  dcc-pipeline:
+    needs: test-suite
+    if: always()
+    uses: dcc-dp/cicd-cysec-open-source/.github/workflows/core-dcc.yml@main
+    with:
+      job_status: ${{ needs.test-suite.result }}
+      job_title: "My Project CI"
+      enable_notify: true
+      enable_security_scan: true
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CI }}
+```
+
+
+Panduan Kontribusi (Menambahkan Modul Baru)
+Kami menyambut kontribusi internal untuk memperkaya kemampuan audit dan otomasi pipeline ini.
+
+Langkah Menambahkan Engine / Fitur Baru:
+Fork atau Buat Branch Baru:
+
+Bash
+git checkout -b feat/tambah-modul-gitleaks
+Buat File Modul Baru di .github/workflows/:
+Buat file modular baru (misal: scan-gitleaks.yml) dengan trigger on: workflow_call:
+```
+YAML
+name: Module - Gitleaks Secret Scanner
+
+on:
+  workflow_call:
+    secrets:
+      DISCORD_WEBHOOK:
+        required: true
+
+jobs:
+  leak-detect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+      - name: Alert on Leak
+        if: failure()
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: ${{ job.status }}
+          title: "🚨 Secret Leak Detected: ${{ github.repository }}"
+Daftarkan Modul ke Orkestrator (core-dcc.yml):
+
+Tambahkan parameter toggle di bagian inputs:
+
+YAML
+enable_secret_scan:
+  description: "Aktifkan Gitleaks Scanner"
+  required: false
+  type: boolean
+  default: false
+Tambahkan job pemanggil di bagian jobs:
+
+YAML
+trigger-secret-scan:
+  if: inputs.enable_secret_scan
+  uses: dcc-dp/cicd-cysec-open-source/.github/workflows/scan-gitleaks.yml@main
+  secrets:
+    DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+```
+
+Buat Pull Request (PR):
+
+Push branch Anda dan buat PR ke branch main.
+
+Tunggu review dari maintainer sebelum di-merge.
