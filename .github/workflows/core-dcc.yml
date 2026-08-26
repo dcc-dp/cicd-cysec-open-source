@@ -1,0 +1,44 @@
+name: Core DCC Pipeline Engine
+
+on:
+  workflow_call:
+    inputs:
+      job_status:
+        required: false
+        type: string
+        default: "success"
+      job_title:
+        required: false
+        type: string
+        default: "CI Pipeline"
+      enable_notify:
+        description: "Aktifkan notifikasi status CI"
+        required: false
+        type: boolean
+        default: true
+      enable_security_scan:
+        description: "Aktifkan Trivy Security Scanner"
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      DISCORD_WEBHOOK:
+        required: true
+
+jobs:
+  # 1. Panggil Modul Status Notifier jika diaktifkan
+  trigger-notifier:
+    if: inputs.enable_notify
+    uses: dcc-dp/cicd-cysec-open-source/.github/workflows/notify-status.yml@main
+    with:
+      job_status: ${{ inputs.job_status }}
+      job_title: ${{ inputs.job_title }}
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
+  # 2. Panggil Modul Security Scan jika diaktifkan
+  trigger-security-scan:
+    if: inputs.enable_security_scan
+    uses: dcc-dp/cicd-cysec-open-source/.github/workflows/scan-trivy.yml@main
+    secrets:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}

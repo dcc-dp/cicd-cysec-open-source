@@ -1,27 +1,24 @@
-name: Reusable Discord Notifier
+name: Module - Discord Status Notifier
 
 on:
   workflow_call:
     inputs:
       job_status:
-        description: "Status hasil build/test (success, failure, cancelled)"
         required: true
         type: string
       job_title:
-        description: "Judul embed di Discord"
         required: false
         type: string
-        default: "CI/CD Pipeline"
+        default: "CI Status"
     secrets:
       DISCORD_WEBHOOK:
-        description: "Webhook URL Discord dari Organization Secret"
         required: true
 
 jobs:
-  notify:
+  send-alert:
     runs-on: ubuntu-latest
     steps:
-      - name: Send Discord Embed Alert
+      - name: Send Discord Embed
         uses: sarisia/actions-status-discord@v1
         with:
           webhook: ${{ secrets.DISCORD_WEBHOOK }}
