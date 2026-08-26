@@ -1,0 +1,35 @@
+name: Reusable Discord Notifier
+
+on:
+  workflow_call:
+    inputs:
+      job_status:
+        description: "Status hasil build/test (success, failure, cancelled)"
+        required: true
+        type: string
+      job_title:
+        description: "Judul embed di Discord"
+        required: false
+        type: string
+        default: "CI/CD Pipeline"
+    secrets:
+      DISCORD_WEBHOOK:
+        description: "Webhook URL Discord dari Organization Secret"
+        required: true
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send Discord Embed Alert
+        uses: sarisia/actions-status-discord@v1
+        with:
+          webhook: ${{ secrets.DISCORD_WEBHOOK }}
+          status: ${{ inputs.job_status }}
+          title: "${{ inputs.job_title }}: ${{ github.repository }}"
+          description: |
+            **Author:** `${{ github.actor }}`
+            **Branch:** `${{ github.ref_name }}`
+            **Commit:** `${{ github.sha }}`
+            **Message:** ${{ github.event.head_commit.message }}
+          nodetail: false
